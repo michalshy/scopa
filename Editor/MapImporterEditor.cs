@@ -37,7 +37,7 @@ namespace Scopa.Editor {
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
                 EditorUtility.FocusProjectWindow ();
-                externalConfig.objectReferenceInstanceIDValue = configAsset.GetInstanceID();
+                externalConfig.objectReferenceEntityIdValue = configAsset.GetEntityId();
                 Selection.activeObject = configAsset;
             }
 
