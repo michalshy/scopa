@@ -25,6 +25,9 @@ namespace Scopa.Editor {
 
         public override void OnImportAsset(AssetImportContext ctx)
         {
+            if (AssetDatabase.LoadAssetAtPath<ScopaProjectSettings>(ScopaProjectSettings.AssetPath) != null)
+                ctx.DependsOnSourceAsset(ScopaProjectSettings.AssetPath);
+
             if (firstImport) {
                 var defaultConfig = ScopaProjectSettings.Get().defaultMapImportConfig;
                 if (defaultConfig != null)

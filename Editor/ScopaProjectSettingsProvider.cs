@@ -13,7 +13,7 @@ namespace Scopa.Editor {
             : base(path, scope) {}
 
         public override void OnActivate(string searchContext, VisualElement rootElement) {
-            settings = ScopaProjectSettings.Get();
+            settings = ScopaProjectSettings.GetOrCreate();
             editor = UnityEditor.Editor.CreateEditor(settings) as ScopaProjectSettingsEditor;
             editor.showWarning = false;
             base.OnActivate(searchContext, rootElement);
