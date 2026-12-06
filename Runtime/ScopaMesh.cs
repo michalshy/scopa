@@ -179,7 +179,7 @@ namespace Scopa {
                             var matOverride = config.GetMaterialOverrideFor(textureName);
 
                             if (matOverride == null) {
-                                var search = textureName.ToLowerInvariant();
+                                var search = System.IO.Path.GetFileName(textureName).ToLowerInvariant();
                                 var material = materialSearch != null && materialSearch.ContainsKey(search) ? materialSearch[search] : config.GetDefaultMaterial();
                                 matOverride = new(textureName, material);
                             }
